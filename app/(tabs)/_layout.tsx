@@ -1,7 +1,14 @@
 import { MaterialIcons } from "@expo/vector-icons";
-import { Tabs } from "expo-router";
+import { Redirect, Tabs } from "expo-router";
+import { useUser } from "../../context/UserContext";
 
 export default function TabLayout() {
+  const { email } = useUser();
+
+  // 👇 If not logged in, redirect to Sign In
+  if (!email) {
+    return <Redirect href="/" />;
+  }
   return (
     //  <Tabs screenOptions={{ headerShown: false }}>
     <Tabs
@@ -45,7 +52,11 @@ export default function TabLayout() {
         options={{
           title: "YouTube",
           tabBarIcon: ({ color, size }) => (
-            <MaterialIcons name="youtube-searched-for" size={size} color={color} />
+            <MaterialIcons
+              name="youtube-searched-for"
+              size={size}
+              color={color}
+            />
           ),
         }}
       />
@@ -54,7 +65,11 @@ export default function TabLayout() {
         options={{
           title: "Profile",
           tabBarIcon: ({ color, size }) => (
-            <MaterialIcons name="supervised-user-circle" size={size} color={color} />
+            <MaterialIcons
+              name="supervised-user-circle"
+              size={size}
+              color={color}
+            />
           ),
         }}
       />
